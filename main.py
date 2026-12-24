@@ -12,10 +12,12 @@ LINE = "Greek yogurt + peanut butter + honey, banana coins, crushed peanuts, cin
 
 
 def write_entry() -> str:
-    assert 1 <= len(LINE) <= 180 and "\n" not in LINE
+    if not 1 <= len(LINE) <= 180 or "\n" in LINE:
+        raise ValueError("entry must be one line of 1 to 180 characters")
     out_dir = "/output" if os.path.isdir("/output") else os.path.join(os.getcwd(), "output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as handle:
+    entry_path = os.path.join(out_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as handle:
         handle.write(LINE)
     return LINE
 
